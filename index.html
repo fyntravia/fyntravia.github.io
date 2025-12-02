@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FynTravia | Análisis con datos, no con opiniones</title>
+    <meta name="description" content="Analizamos productos basándonos en cientos de experiencias reales. Veredictos claros: para quién SÍ y para quién NO.">
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* === RESET & BASE === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --color-bg: #FFFFFF;
+            --color-text: #1A1A1A;
+            --color-text-light: #666666;
+            --color-accent: #5A6C7A;
+            --color-grey: #F5F5F5;
+            --color-border: #E5E5E5;
+            --color-success: #2E7D32;
+            --color-error: #C62828;
+            --font-main: 'Comfortaa', system-ui, -apple-system, sans-serif;
+        }
+        body {
+            font-family: var(--font-main);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            font-weight: 400;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* === HEADER CON LOGO EN CSS === */
+        .header {
+            padding: 50px 0 40px;
+            border-bottom: 1px solid var(--color-border);
+            text-align: center;
+        }
+        .logo {
+            font-size: 3.8rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        .logo-fyn { 
+            color: var(--color-text); 
+            font-weight: 700;
+        }
+        .logo-travia { 
+            color: var(--color-accent); 
+            font-weight: 700;
+        }
+        .tagline {
+            font-size: 1.3rem;
+            color: var(--color-text-light);
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        /* === HERO CON "MINIATURA" EN CSS === */
+        .hero {
+            padding: 70px 0;
+            text-align: center;
+        }
+        .hero-title {
+            font-size: 2.9rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--color-text-light);
+            max-width: 800px;
+            margin: 0 auto 60px;
+            font-weight: 400;
+        }
+        /* "MINIATURA" FALSA - SOLO CSS */
+        .video-placeholder {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--color-grey) 0%, #e9e9e9 100%);
+            border-radius: 18px;
+            padding: 60px 40px;
+            border: 2px solid var(--color-border);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .video-placeholder:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(90, 108, 122, 0.15);
+            border-color: var(--color-accent);
+        }
+        .video-placeholder::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 5px;
+            background: linear-gradient(90deg, var(--color-accent) 0%, #8fa3b3 100%);
+        }
+        .play-icon {
+            font-size: 4.5rem;
+            color: var(--color-accent);
+            margin-bottom: 25px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        .video-placeholder:hover .play-icon {
+            transform: scale(1.1);
+        }
+        .video-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--color-text);
+        }
+        .video-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            display: block;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 1rem;
+            color: var(--color-text-light);
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 500;
+        }
+
+        /* === MÉTODO === */
+        .method-section {
+            padding: 80px 0;
+            background: var(--color-grey);
+            margin: 70px 0;
+            border-radius: 24px;
+        }
+        .section-title {
+            font-size: 2.3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--color-text);
+        }
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+        .method-card {
+            background: var(--color-bg);
+            border-radius: 16px;
+            padding: 40px 35px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .method-card:hover { 
+            transform: translateY(-8px); 
+            border-color: var(--color-accent);
+            box-shadow: 0 12px 30px rgba(90, 108, 122, 0.15);
+        }
+        .method-icon {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            display: inline-block;
+        }
+        .method-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: var(--color-text);
+        }
+        .method-card p {
+            font-weight: 400;
+            color: var(--color-text-light);
+        }
+
+        /* === VEREDICTO === */
+        .veredict-section {
+            padding: 80px 0;
+        }
+        .veredict-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 45px;
+            margin-top: 50px;
+        }
+        .veredict-box {
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid transparent;
+            transition: transform 0.3s ease;
+        }
+        .veredict-box:hover {
+            transform: translateY(-5px);
+        }
+        .veredict-sí { 
+            background: rgba(46, 125, 50, 0.05); 
+            border-color: rgba(46, 125, 50, 0.4); 
+        }
+        .veredict-no { 
+            background: rgba(198, 40, 40, 0.05); 
+            border-color: rgba(198, 40, 40, 0.4); 
+        }
+        .veredict-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .veredict-icon {
+            font-size: 2.3rem;
+            margin-right: 20px;
+            font-weight: 700;
+        }
+        .veredict-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .veredict-list {
+            list-style: none;
+        }
+        .veredict-list li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            font-weight: 400;
+        }
+        .veredict-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--color-text-light);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        /* === CTA === */
+        .cta-section {
+            text-align: center;
+            padding: 90px 0;
+            border-top: 1px solid var(--color-border);
+            margin-top: 80px;
+        }
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--color-text);
+        }
+        .cta-subtitle {
+            font-size: 1.3rem;
+            color: var(--color-text-light);
+            max-width: 700px;
+            margin: 0 auto 50px;
+            font-weight: 400;
+        }
+        .youtube-button {
+            display: inline-block;
+            background: #FF0000;
+            color: white;
+            padding: 22px 55px;
+            border-radius: 14px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 25px rgba(255, 0, 0, 0.25);
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+        .youtube-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(255, 0, 0, 0.35);
+            background: #e60000;
+        }
+
+        /* === FOOTER === */
+        .footer {
+            padding: 50px 0;
+            text-align: center;
+            color: var(--color-text-light);
+            font-size: 1rem;
+            border-top: 1px solid var(--color-border);
+            font-weight: 400;
+        }
+        .disclaimer {
+            max-width: 800px;
+            margin: 25px auto 0;
+            font-style: italic;
+            color: var(--color-text-light);
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .logo { font-size: 3rem; }
+            .hero-title { font-size: 2.3rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .video-title { font-size: 1.7rem; }
+            .veredict-container { grid-template-columns: 1fr; }
+            .method-grid { grid-template-columns: 1fr; }
+            .container { padding: 0 20px; }
+            .video-stats { gap: 25px; }
+            .stat-number { font-size: 2rem; }
+            .section-title { font-size: 2rem; }
+            .cta-title { font-size: 2rem; }
+            .youtube-button { padding: 18px 40px; font-size: 1.2rem; }
+            .video-placeholder { padding: 40px 25px; }
+            .method-card { padding: 30px 25px; }
+            .veredict-box { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER CON LOGO EN CSS -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-fyn">FYN</span><span class="logo-travia">TRAVIA</span>
+            </div>
+            <div class="tagline">Análisis con datos, no con opiniones</div>
+        </header>
+
+        <!-- HERO CON "MINIATURA" EN CSS -->
+        <section class="hero">
+            <h1 class="hero-title">Descubre lo que realmente funciona según <span style="color: var(--color-accent); font-weight: 700;">701 usuarios reales</span></h1>
+            <p class="hero-subtitle">No pruebas unitarias. No opiniones sesgadas. Solo patrones de consumo reales extraídos de miles de experiencias verificadas.</p>
+            
+            <div class="video-placeholder">
+                <div class="play-icon">▶</div>
+                <h2 class="video-title">Xiaomi Robot Vacuum S20 - Análisis Definitivo</h2>
+                <p>Basado en 701 experiencias reales | 284 reseñas Amazon | 193 AliExpress | 224 foros</p>
+                
+                <div class="video-stats">
+                    <div class="stat">
+                        <span class="stat-number">68%</span>
+                        <span class="stat-label">Satisfacción pisos pequeños</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">52%</span>
+                        <span class="stat-label">Problemas con mascotas</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">82%</span>
+                        <span class="stat-label">Potencia de succión</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÉTODO -->
+        <section class="method-section">
+            <h2 class="section-title">📊 Metodología FynTravia</h2>
+            <div class="method-grid">
+                <div class="method-card">
+                    <div class="method-icon">🔍</div>
+                    <h3>Datos brutos, no opiniones</h3>
+                    <p>Recopilamos y analizamos cientos de reseñas verificadas de Amazon, AliExpress y foros especializados. Buscamos patrones que se repiten, no anécdotas aisladas.</p>
+                </div>
+                <div class="method-card">
+                    <div class="method-icon">⚖️</div>
+                    <h3>Veredictos binarios</h3>
+                    <p>Nuestras conclusiones son claras: "Para quién SÍ" y "Para quién NO". Con porcentajes exactos. Sin medias tintas. Sin lenguaje de marketing.</p>
+                </div>
+                <div class="method-card">
+                    <div class="method-icon">🛡️</div>
+                    <h3>Transparencia total</h3>
+                    <p>No somos una tienda. No usamos enlaces de afiliados. No tenemos acuerdos con marcas. Solo datos verificables y metodología abierta.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VEREDICTO -->
+        <section class="veredict-section">
+            <h2 class="section-title">✅❌ Veredicto: Xiaomi Robot Vacuum S20</h2>
+            <div class="veredict-container">
+                <div class="veredict-box veredict-sí">
+                    <div class="veredict-header">
+                        <div class="veredict-icon">✅</div>
+                        <div class="veredict-title">PARA QUIÉN SÍ (68%)</div>
+                    </div>
+                    <ul class="veredict-list">
+                        <li>Pisos pequeños (hasta ~80m²)</li>
+                        <li>Hogares sin mascotas</li>
+                        <li>Suelos lisos o alfombras finas</li>
+                        <li>Presupuesto de gama de entrada (<200€)</li>
+                        <li>Busca alivio en limpieza diaria básica</li>
+                    </ul>
+                </div>
+                
+                <div class="veredict-box veredict-no">
+                    <div class="veredict-header">
+                        <div class="veredict-icon">❌</div>
+                        <div class="veredict-title">PARA QUIÉN NO (72%)</div>
+                    </div>
+                    <ul class="veredict-list">
+                        <li>Casas grandes (+100m², varias habitaciones)</li>
+                        <li>Con mascotas (52% reporta atascos)</li>
+                        <li>Cables sueltos en el suelo (47% no los esquiva)</li>
+                        <li>Expectativas altas de autonomía/inteligencia</li>
+                        <li>Necesita limpieza profunda de alfombras gruesas</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <h2 class="cta-title">¿Quieres el análisis completo con todos los datos?</h2>
+            <p class="cta-subtitle">En nuestro canal de YouTube desglosamos cada porcentaje, mostramos las fuentes y explicamos la metodología paso a paso.</p>
+            <a href="https://www.youtube.com/@TU_CANAL_AQUI" class="youtube-button" target="_blank">
+                Ver análisis completo en YouTube
+            </a>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>© 2025 FynTravia. Todos los análisis están basados en datos públicos de usuarios.</p>
+            <p class="disclaimer">
+                FynTravia es un proyecto independiente de análisis de datos de consumo. 
+                No estamos asociados con Xiaomi, Amazon, AliExpress ni ningún programa de afiliados. 
+                Nuestro único objetivo es proporcionar análisis basados en patrones reales.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const placeholder = document.querySelector('.video-placeholder');
+            if (placeholder) {
+                placeholder.style.cursor = 'pointer';
+                placeholder.addEventListener('click', function() {
+                    window.open('https://www.youtube.com/@fyntravia', '_blank');
+                });
+                placeholder.addEventListener('mouseenter', function() {
+                    this.querySelector('.play-icon').textContent = '▶️';
+                });
+                placeholder.addEventListener('mouseleave', function() {
+                    this.querySelector('.play-icon').textContent = '▶';
+                });
+            }
+            console.log('FynTravia Web v1.0 - Carga completa - Comfortaa');
+        });
+    </script>
+</body>
+</html>
